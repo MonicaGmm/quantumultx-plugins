@@ -1,0 +1,21 @@
+# 阿里巴巴（1688）去广告 - Quantumult X 分流规则
+# 对应原 Surge 模块的 [Rule] 域名拦截部分（埋点上报、广告域名）
+# 用法：粘贴到配置 [filter_local] 区块下；或放到可公开访问的 URL 后在「分流 - 引用」中添加。
+# 未包含原模块的 AND((DOMAIN/IP),(PROTOCOL,UDP),(DEST-PORT,443)) 三条：
+# Quantumult X 无复合规则语法，那三条是拦截 QUIC 迫使 App 回退 TCP 以便 MitM。
+# 如装好后脚本不触发、广告仍在，可在配置 [general] 下加一行 udp_drop_list = QUIC（全局生效，所有 App 的 QUIC 都会回退 TCP）。
+
+host, dj.1688.com, reject
+host, gm.mmstat.com, reject
+host, s-gm.mmstat.com, reject
+host, log.mmstat.com, reject
+host, ali-ctf-req.cn-hangzhou.log.aliyuncs.com, reject
+host, wireless-app-log.cn-hangzhou.log.aliyuncs.com, reject
+host, cbu-search-app.cn-shanghai.log.aliyuncs.com, reject
+host, cbu-offer.cn-shanghai.log.aliyuncs.com, reject
+host, 1688-onerror.cn-shanghai.log.aliyuncs.com, reject
+host-suffix, tanx.com, reject
+host, adashx.m.taobao.com, reject
+host, h-adashx.ut.taobao.com, reject
+host, adashbc.ut.taobao.com, reject
+host, adashxgc.ut.taobao.com, reject
