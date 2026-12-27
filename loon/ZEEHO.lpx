@@ -1,19 +1,21 @@
 #!name = ZEEHO 极核自动签到
-#!desc = 打开 ZEEHO App 自动抓取 TOKEN，每天定时自动签到并推送通知。手动运行：仪表页「脚本任务」里点「ZEEHO极核·查看TOKEN状态」或「ZEEHO极核·立即签到」。由 Quantumult X 版（MonicaGmm/zeeho-quanx）转换。注意：zeehoev.com 为国内域名，需在规则中走直连（DOMAIN-SUFFIX,zeehoev.com,DIRECT），否则可能超时或被风控。
+#!desc = 打开 ZEEHO App 自动抓取 TOKEN，每天定时自动签到并推送通知。手动运行：在插件详情的脚本列表或仪表页「脚本任务」中点「ZEEHO极核·查看TOKEN状态」或「ZEEHO极核·立即签到」。由 Quantumult X 版（MonicaGmm/zeeho-quanx）转换。注意：zeehoev.com 为国内域名，需在规则中走直连（DOMAIN-SUFFIX,zeehoev.com,DIRECT），否则可能超时或被风控。
 #!author = MonicaGmm
 #!homepage = https://github.com/MonicaGmm/zeeho-quanx
 #!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
 
 [Argument]
 captureToken = switch,true,tag=自动抓取 TOKEN,desc=打开 ZEEHO App「我的」或「签到」页面时自动抓取并保存 TOKEN
 autoCheckin = switch,true,tag=自动签到,desc=按下方签到时间每天自动签到（关闭后仍可手动立即签到）
 checkinCron = input,"30 8 * * *",tag=签到时间,desc=Cron 表达式（分 时 日 月 周），默认 30 8 * * * 即每天 08:30
+manualToken = input,"",tag=手动 TOKEN（可选）,desc=自动抓取保存的 TOKEN 不会回填显示在此处，查看状态请手动运行「查看TOKEN状态」看通知。如需手动指定，在此粘贴 TOKEN（多账号逗号分隔），非空时优先使用并同步保存，清空后恢复使用自动抓取的
 
 [Script]
-http-request ^https?://h5\.zeehoev\.com/(cfmotoservermine/|activity/) script-path=https://raw.githubusercontent.com/MonicaGmm/quantumultx-plugins/main/loon/zeeho_token.js,requires-body=false,timeout=10,tag=ZEEHO极核·获取TOKENS,enable={captureToken}
-cron {checkinCron} script-path=https://raw.githubusercontent.com/MonicaGmm/quantumultx-plugins/main/loon/zeeho_checkin.js,timeout=60,tag=ZEEHO极核签到,enable={autoCheckin}
-generic script-path=https://raw.githubusercontent.com/MonicaGmm/quantumultx-plugins/main/loon/zeeho_token.js,timeout=10,tag=ZEEHO极核·查看TOKEN状态
-generic script-path=https://raw.githubusercontent.com/MonicaGmm/quantumultx-plugins/main/loon/zeeho_checkin.js,timeout=60,tag=ZEEHO极核·立即签到
+request if ${url} ~= /^https?:\/\/h5\.zeehoev\.com\/(cfmotoservermine\/|activity\/)/ then script("https://raw.githubusercontent.com/MonicaGmm/quantumultx-plugins/main/loon/zeeho_token.js") with requires_body=false, timeout=10, tag="ZEEHO极核-获取TOKENS", enable=${captureToken}
+cron ${checkinCron} then script("https://raw.githubusercontent.com/MonicaGmm/quantumultx-plugins/main/loon/zeeho_checkin.js", {${manualToken}}) with timeout=60, tag="ZEEHO极核签到", enable=${autoCheckin}
+generic then script("https://raw.githubusercontent.com/MonicaGmm/quantumultx-plugins/main/loon/zeeho_token.js", {${manualToken}}) with timeout=10, tag="ZEEHO极核-查看TOKEN状态", img_url="key.system"
+generic then script("https://raw.githubusercontent.com/MonicaGmm/quantumultx-plugins/main/loon/zeeho_checkin.js", {${manualToken}}) with timeout=60, tag="ZEEHO极核-立即签到", img_url="checkmark.seal.system"
 
 [Mitm]
 hostname = h5.zeehoev.com
