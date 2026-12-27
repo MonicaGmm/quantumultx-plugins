@@ -140,11 +140,24 @@ if (typeof $request !== 'undefined') {
   var saved = '';
   try { saved = String($prefs.valueForKey(STORE_KEY) || ''); } catch (e) {}
 
+  /* 插件设置「手动 TOKEN」非空时优先，并同步写入持久化 */
+  var manual = '';
+  try { manual = String(($argument && $argument.manualToken) || '').trim(); } catch (e) {}
+  var fromManual = false;
+  if (manual) {
+    fromManual = true;
+    if (manual !== saved) {
+      try { $prefs.setValueForKey(manual, STORE_KEY); } catch (e) {}
+      saved = manual;
+    }
+  }
+
   if (saved) {
     notify(
       'ZEEHO 极核 · TOKENS',
       '已有 TOKEN',
       'TOKEN：' + mask(saved) +
+      (fromManual ? '\n来源：插件设置手动 TOKEN（已同步保存）' : '\n来源：自动抓取保存') +
       '\n\n签到脚本会自动读取，不需要手动填写。\n' +
       '想换账号：用新账号打开一次 App，会自动覆盖。',
       { 'open-url': 'https://h5.zeehoev.com/activity/signin' }
