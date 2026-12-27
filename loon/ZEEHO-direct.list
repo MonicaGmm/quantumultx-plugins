@@ -1,0 +1,7 @@
+# ZEEHO 极核 · 直连分流规则
+# 用途：ZEEHO App 及签到接口走直连，避免国内域名走代理超时或被风控
+# Loon 添加：配置 → 规则 → 规则订阅 → + → 粘贴本文件 raw 链接，策略选 DIRECT
+
+DOMAIN-SUFFIX,zeehoev.com
+DOMAIN-SUFFIX,zeeho.com
+DOMAIN-SUFFIX,cfmoto.com
