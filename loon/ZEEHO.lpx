@@ -1,0 +1,12 @@
+#!name = ZEEHO 极核自动签到
+#!desc = 打开 ZEEHO App 自动抓取 TOKEN，每天 08:30 自动签到并推送通知。由 Quantumult X 版（MonicaGmm/zeeho-quanx）转换。注意：zeehoev.com 为国内域名，需在规则中走直连（DOMAIN-SUFFIX,zeehoev.com,DIRECT），否则可能超时或被风控。
+#!author = MonicaGmm
+#!homepage = https://github.com/MonicaGmm/zeeho-quanx
+#!system = iOS,iPadOS
+
+[Script]
+http-request ^https?://h5\.zeehoev\.com/(cfmotoservermine/|activity/) script-path=https://raw.githubusercontent.com/MonicaGmm/quantumultx-plugins/main/loon/zeeho_token.js,requires-body=false,timeout=10,tag=ZEEHO极核·获取TOKENS
+cron "30 8 * * *" script-path=https://raw.githubusercontent.com/MonicaGmm/quantumultx-plugins/main/loon/zeeho_checkin.js,timeout=60,tag=ZEEHO极核签到
+
+[Mitm]
+hostname = h5.zeehoev.com
