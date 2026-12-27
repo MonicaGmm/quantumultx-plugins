@@ -275,6 +275,19 @@ function readStore(key) {
 
 /* BoxJs → Loon 持久化变量 → 硬编码 */
 function loadTokens() {
+  /* 插件设置「手动 TOKEN」非空时最优先，并同步写入持久化 */
+  try {
+    var manual = String(($argument && $argument.manualToken) || '').trim();
+    if (manual) {
+      var mlist = manual.split(/[\n,]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+      if (mlist.length) {
+        try { $prefs.setValueForKey(mlist.join(','), APP_NAME + '_tokens'); } catch (e) {}
+        log('账号来源: 插件设置手动 TOKEN (' + mlist.length + ' 个)');
+        return mlist;
+      }
+    }
+  } catch (e) {}
+
   try {
     var raw = readStore('chavy_boxjs_userCfgs');
     if (raw) {
