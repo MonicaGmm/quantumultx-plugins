@@ -1,0 +1,22 @@
+#!name=墨鱼手记页一键添加
+#!desc=将 ddgksf2013.top 页面客户端标识由 QuantumultX 改为 Loon，点脚本卡片一键添加 Loon 插件。需启用 MitM 并信任证书；与旧版「墨鱼手记页一键添加插件」冲突，装本插件后请禁用或删除旧插件，刷新页面后生效。
+#!openUrl=https://ddgksf2013.top
+#!author=MonicaGmm[https://github.com/MonicaGmm]
+#!tag=工具
+#!system=
+#!system_version=
+#!loon_version=3.5.1(978)
+#!homepage=https://github.com/MonicaGmm/quantumultx-plugins
+#!icon=
+#!date=2026-12-27
+
+[Rule]
+# 拦截该域名 QUIC，迫使走 TCP 以便 MitM 改写页面
+AND,((DOMAIN,ddgksf2013.top),(PROTOCOL,QUIC)),REJECT
+
+[Rewrite]
+# 页面写死 let Lock = 1（QuantumultX），改 4 为 Loon
+response if ${url} ~= /^https?:\/\/ddgksf2013\.top\//i then response.body.replace(/let\s+Lock\s*=\s*1\s*;/, "let Lock = 4;")
+
+[MitM]
+hostname=ddgksf2013.top
