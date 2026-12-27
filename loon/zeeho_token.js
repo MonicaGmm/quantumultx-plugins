@@ -155,7 +155,7 @@ if (typeof $request !== 'undefined') {
   if (saved) {
     var list = saved.split(/[,\n]+/).map(function (x) { return x.trim(); }).filter(Boolean);
     var shown = list.map(function (t, i) {
-      return (list.length > 1 ? 'TOKEN' + (i + 1) + '：' : 'TOKEN：') + mask(t);
+      return (list.length > 1 ? 'TOKEN' + (i + 1) + '：' : 'TOKEN：') + t;
     }).join('\n');
     notify(
       'ZEEHO 极核 · TOKENS',
