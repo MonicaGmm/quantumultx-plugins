@@ -153,10 +153,14 @@ if (typeof $request !== 'undefined') {
   }
 
   if (saved) {
+    var list = saved.split(/[,\n]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    var shown = list.map(function (t, i) {
+      return (list.length > 1 ? 'TOKEN' + (i + 1) + '：' : 'TOKEN：') + mask(t);
+    }).join('\n');
     notify(
       'ZEEHO 极核 · TOKENS',
-      '已有 TOKEN',
-      'TOKEN：' + mask(saved) +
+      '已有 TOKEN（共 ' + list.length + ' 个）',
+      shown +
       (fromManual ? '\n来源：插件设置手动 TOKEN（已同步保存）' : '\n来源：自动抓取保存') +
       '\n\n签到脚本会自动读取，不需要手动填写。\n' +
       '想换账号：用新账号打开一次 App，会自动覆盖。',
